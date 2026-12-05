@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fine Jewelry | AURIC GEMS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/emblem.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-obsidian text-ivory selection:bg-gold-400 selection:text-obsidian">
+  <div id="auric-header"></div>
+
+  <main class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 border-b border-gold-400/15 pb-10 lg:flex-row lg:items-end">
+      <div>
+        <span class="font-display text-xs uppercase tracking-[0.26em] text-gold-300">Bespoke Atelier Collection</span>
+        <h1 class="mt-2 font-display text-3xl font-medium tracking-wide text-ivory sm:text-5xl">Fine Gold Jewelry</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ash sm:text-base">
+          Handcrafted 18K yellow &amp; white gold rings, pendants, and heirloom settings built around precision-cut natural stones. Past bespoke commissions live in our <a href="sold.html" class="text-gold-200 underline decoration-gold-400/50 underline-offset-4">Sold Archive</a>.
+        </p>
+      </div>
+      <a href="lapidary.html#commission" class="btn-gold self-start rounded-full px-6 py-3 text-xs lg:self-auto">
+        Commission Custom Jewelry
+      </a>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="mt-8 flex flex-col gap-4 rounded-2xl border border-gold-400/15 bg-onyx/80 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div id="jwl-species-filters" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-gold-400/25 bg-obsidian px-3.5 py-2 text-xs text-ash hover:border-gold-300">
+            <input id="jwl-video-only" type="checkbox" class="accent-gold-400" />
+            <span>Video Reel Only</span>
+          </label>
+          <select id="jwl-sort" class="input-luxury rounded-full px-4 py-2 text-xs">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="carat-desc">Gem Weight: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <input id="jwl-search" type="search" placeholder="Search rings, necklaces, 18K gold, sapphire..." class="input-luxury w-full rounded-full px-5 py-2.5 text-sm sm:max-w-md" />
+        <div id="jwl-count-label" class="text-xs uppercase tracking-[0.16em] text-gold-300/90"></div>
+      </div>
+    </div>
+
+    <div id="jewelry-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <div id="auric-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/catalog.js"></script>
+  <script>
+    AuricApp.init('jewelry', ({ items }) => {
+      AuricCatalog.mount({
+        items,
+        category: 'jewelry',
+        statusFilter: 'available',
+        gridId: 'jewelry-grid',
+        filtersId: 'jwl-species-filters',
+        searchId: 'jwl-search',
+        sortId: 'jwl-sort',
+        videoOnlyId: 'jwl-video-only',
+        countId: 'jwl-count-label',
+      });
+    });
+  </script>
+</body>
+</html>

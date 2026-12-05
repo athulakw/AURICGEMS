@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" fill="none" role="img" aria-label="Auric Gems Emblem">
+  <defs>
+    <linearGradient id="auricGold" x1="20" y1="20" x2="200" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8862D" />
+      <stop offset="35%" stop-color="#D4AF37" />
+      <stop offset="70%" stop-color="#F2D77E" />
+      <stop offset="100%" stop-color="#C99A3B" />
+    </linearGradient>
+  </defs>
+  <g stroke="url(#auricGold)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer hexagon (flat top & bottom) -->
+    <polygon points="188,100 149,167.5 71,167.5 32,100 71,32.5 149,32.5" stroke-width="3.2" />
+    <!-- Second hexagon (pointed top & bottom) -->
+    <polygon points="110,22 177.5,61 177.5,139 110,178 42.5,139 42.5,61" stroke-width="3.2" />
+    <!-- Outer-to-second corner facet links -->
+    <line x1="188" y1="100" x2="177.5" y2="61" stroke-width="2.2" />
+    <line x1="188" y1="100" x2="177.5" y2="139" stroke-width="2.2" />
+    <line x1="32" y1="100" x2="42.5" y2="61" stroke-width="2.2" />
+    <line x1="32" y1="100" x2="42.5" y2="139" stroke-width="2.2" />
+    <line x1="149" y1="32.5" x2="110" y2="22" stroke-width="2.2" />
+    <line x1="71" y1="32.5" x2="110" y2="22" stroke-width="2.2" />
+    <line x1="149" y1="167.5" x2="110" y2="178" stroke-width="2.2" />
+    <line x1="71" y1="167.5" x2="110" y2="178" stroke-width="2.2" />
+    <line x1="149" y1="32.5" x2="177.5" y2="61" stroke-width="2.2" />
+    <line x1="71" y1="32.5" x2="42.5" y2="61" stroke-width="2.2" />
+    <line x1="149" y1="167.5" x2="177.5" y2="139" stroke-width="2.2" />
+    <line x1="71" y1="167.5" x2="42.5" y2="139" stroke-width="2.2" />
+
+    <!-- Crown bezel inner rotated hexagon -->
+    <polygon points="110,40 162,70 162,130 110,160 58,130 58,70" stroke-width="3.2" />
+    <!-- Bezel facet connectors -->
+    <line x1="110" y1="22" x2="110" y2="40" stroke-width="2.4" />
+    <line x1="177.5" y1="61" x2="162" y2="70" stroke-width="2.4" />
+    <line x1="177.5" y1="139" x2="162" y2="130" stroke-width="2.4" />
+    <line x1="110" y1="178" x2="110" y2="160" stroke-width="2.4" />
+    <line x1="42.5" y1="139" x2="58" y2="130" stroke-width="2.4" />
+    <line x1="42.5" y1="61" x2="58" y2="70" stroke-width="2.4" />
+
+    <!-- Inner upright hexagon ring -->
+    <polygon points="154,100 132,138.1 88,138.1 66,100 88,61.9 132,61.9" stroke-width="2.6" />
+    <!-- Innermost table hexagon -->
+    <polygon points="142,100 126,127.7 94,127.7 78,100 94,72.3 126,72.3" stroke-width="2.2" />
+
+    <!-- Radial pavilion star facets -->
+    <line x1="110" y1="100" x2="142" y2="100" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="126" y2="127.7" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="94" y2="127.7" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="78" y2="100" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="94" y2="72.3" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="126" y2="72.3" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="110" y2="61.9" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="110" y2="138.1" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="143" y2="81" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="143" y2="119" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="77" y2="81" stroke-width="1.8" />
+    <line x1="110" y1="100" x2="77" y2="119" stroke-width="1.8" />
+  </g>
+</svg>

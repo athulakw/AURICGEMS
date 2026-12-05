@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heritage & Certification | AURIC GEMS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/emblem.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-obsidian text-ivory selection:bg-gold-400 selection:text-obsidian">
+  <div id="auric-header"></div>
+
+  <main class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <img src="assets/images/logo.svg" alt="Auric Gems Since 2026" class="mx-auto h-40 w-auto" />
+      <h1 class="mt-6 font-display text-3xl font-medium tracking-wide text-ivory sm:text-5xl">
+        Where Ceylon Heritage Meets <span class="text-gold-metallic">Optical Precision</span>
+      </h1>
+      <p class="mt-5 text-base leading-relaxed text-ash">
+        Founded in 2026, Auric Gems bridges direct mine-level sourcing in Sri Lanka with master in-house lapidary cutting and bespoke 18K gold jewelry fabrication.
+      </p>
+    </div>
+
+    <div class="divider-gold my-14"></div>
+
+    <div class="grid gap-8 lg:grid-cols-3">
+      <div class="card-luxury rounded-2xl p-8">
+        <span class="font-display text-xs uppercase tracking-[0.2em] text-gold-300">01 · Authenticity</span>
+        <h2 class="mt-3 font-display text-2xl text-ivory">Zero Guesswork Disclosure</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ash">
+          Every gemstone is transparently documented for origin, treatment status (unheated vs. heated), clarity, and dimensions, supported by independent lab certificates (GIA, GRS, SSEF, or GIC) and macro video inspection.
+        </p>
+      </div>
+
+      <div class="card-luxury rounded-2xl p-8">
+        <span class="font-display text-xs uppercase tracking-[0.2em] text-gold-300">02 · The Bench</span>
+        <h2 class="mt-3 font-display text-2xl text-ivory">Master Lapidary Standards</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ash">
+          Traditional commercial cutting often sacrifices brilliance for weight. At Auric Gems, every facet angle is calibrated to the stone's exact refractive index—eliminating dark extinction and windows.
+        </p>
+      </div>
+
+      <div class="card-luxury rounded-2xl p-8">
+        <span class="font-display text-xs uppercase tracking-[0.2em] text-gold-300">03 · Continuity</span>
+        <h2 class="mt-3 font-display text-2xl text-ivory">Transparent Sold Archive</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ash">
+          Once acquired, each stone or jewel is immediately labeled <strong class="text-gold-200">SOLD</strong> and moved into our dedicated Sold Archive so clients always see genuine live inventory alongside our completed portfolio.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-14 grid items-center gap-10 rounded-3xl border border-gold-400/25 bg-onyx p-8 lg:grid-cols-12 lg:p-12">
+      <div class="lg:col-span-6">
+        <span class="font-display text-xs uppercase tracking-[0.24em] text-gold-300">Bespoke Atelier</span>
+        <h2 class="mt-2 font-display text-3xl text-ivory">From Rough Crystal to Heirloom Ring</h2>
+        <p class="mt-4 text-sm leading-relaxed text-ash">
+          Whether you are acquiring an investment-grade sapphire from our vault, commissioning custom 18K gold jewelry, or sending us your own rough stones for cutting, you work directly with the craftsman behind the bench.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-4">
+          <a href="gemstones.html" class="btn-gold rounded-full px-7 py-3.5 text-xs">Browse Vault</a>
+          <a href="lapidary.html" class="btn-gold-outline rounded-full px-7 py-3.5 text-xs">Lapidary Studio</a>
+        </div>
+      </div>
+      <div class="lg:col-span-6">
+        <img src="assets/images/jewelry-ring.jpg" alt="Auric Gems 18K Gold Ring" class="aspect-square max-h-[380px] w-full rounded-2xl border border-gold-400/25 object-cover" />
+      </div>
+    </div>
+  </main>
+
+  <div id="auric-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    AuricApp.init('about');
+  </script>
+</body>
+</html>

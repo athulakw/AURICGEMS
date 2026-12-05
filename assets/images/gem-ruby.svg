@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <radialGradient id="rubyBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3a0711" />
+      <stop offset="45%" stop-color="#14070a" />
+      <stop offset="100%" stop-color="#060608" />
+    </radialGradient>
+    <radialGradient id="rubyCore" cx="46%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ff4d6d" />
+      <stop offset="35%" stop-color="#c9183b" />
+      <stop offset="72%" stop-color="#7a061c" />
+      <stop offset="100%" stop-color="#2b020a" />
+    </radialGradient>
+    <linearGradient id="goldRim" x1="150" y1="120" x2="450" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D77E" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#9E7120" stop-opacity="0.6" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#rubyBg)" />
+  <ellipse cx="300" cy="445" rx="145" ry="26" fill="#000" opacity="0.65" />
+  <g transform="translate(300,295)">
+    <ellipse cx="0" cy="0" rx="140" ry="175" fill="url(#rubyCore)" stroke="url(#goldRim)" stroke-width="2" />
+    <polygon points="0,-172 95,-118 136,0 95,118 0,172 -95,118 -136,0 -95,-118" fill="#a80d2c" opacity="0.55" stroke="#ff758f" stroke-opacity="0.35" />
+    <polygon points="0,-118 68,-78 92,0 68,78 0,118 -68,78 -92,0 -68,-78" fill="#d91641" opacity="0.7" stroke="#ffb3c1" stroke-opacity="0.45" />
+    <polygon points="0,-68 42,-42 56,0 42,42 0,68 -42,42 -56,0 -42,-42" fill="#ff335c" opacity="0.55" stroke="#ffe5ec" stroke-opacity="0.6" />
+    <line x1="0" y1="-172" x2="0" y2="-68" stroke="#ffb3c1" stroke-opacity="0.35" />
+    <line x1="95" y1="-118" x2="42" y2="-42" stroke="#ffb3c1" stroke-opacity="0.35" />
+    <line x1="136" y1="0" x2="56" y2="0" stroke="#ffb3c1" stroke-opacity="0.35" />
+    <line x1="95" y1="118" x2="42" y2="42" stroke="#ffb3c1" stroke-opacity="0.35" />
+    <line x1="0" y1="172" x2="0" y2="68" stroke="#ffb3c1" stroke-opacity="0.35" />
+    <line x1="-95" y1="118" x2="-42" y2="42" stroke="#ffb3c1" stroke-opacity="0.35" />
+    <line x1="-136" y1="0" x2="-56" y2="0" stroke="#ffb3c1" stroke-opacity="0.35" />
+    <line x1="-95" y1="-118" x2="-42" y2="-42" stroke="#ffb3c1" stroke-opacity="0.35" />
+    <circle cx="-38" cy="-58" r="10" fill="#ffffff" opacity="0.65" />
+    <circle cx="-22" cy="-74" r="4" fill="#ffffff" opacity="0.85" />
+  </g>
+</svg>

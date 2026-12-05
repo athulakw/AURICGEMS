@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sold Archive | AURIC GEMS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/emblem.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-obsidian text-ivory selection:bg-gold-400 selection:text-obsidian">
+  <div id="auric-header"></div>
+
+  <main class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 border-b border-gold-400/15 pb-10 lg:flex-row lg:items-end">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-3.5 py-1 text-[10px] uppercase tracking-[0.22em] text-gold-200">
+          Private Collector Provenance
+        </div>
+        <h1 class="mt-3 font-display text-3xl font-medium tracking-wide text-ivory sm:text-5xl">Sold Archive</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ash sm:text-base">
+          Every gemstone and fine jewelry piece marked <span class="font-semibold text-gold-200">SOLD</span> is automatically separated from active inventory and cataloged here. Inspired by an archived stone? Request a custom sourcing or lapidary commission.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="gemstones.html" class="btn-gold-outline rounded-full px-5 py-3 text-xs">Available Gemstones</a>
+        <a href="lapidary.html#commission" class="btn-gold rounded-full px-6 py-3 text-xs">Commission Similar</a>
+      </div>
+    </div>
+
+    <!-- Category Toggle & Search -->
+    <div class="mt-8 flex flex-col gap-4 rounded-2xl border border-gold-400/15 bg-onyx/80 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div id="sold-category-filters" class="flex flex-wrap gap-2"></div>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <input id="sold-search" type="search" placeholder="Search sold archive..." class="input-luxury rounded-full px-5 py-2 text-sm sm:w-64" />
+        <div id="sold-count-label" class="text-xs uppercase tracking-[0.16em] text-gold-300/90"></div>
+      </div>
+    </div>
+
+    <div id="sold-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <div id="auric-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/catalog.js"></script>
+  <script>
+    AuricApp.init('sold', ({ items }) => {
+      AuricCatalog.mount({
+        items,
+        category: 'all',
+        statusFilter: 'sold',
+        filterByCategoryInsteadOfSpecies: true,
+        gridId: 'sold-grid',
+        filtersId: 'sold-category-filters',
+        searchId: 'sold-search',
+        countId: 'sold-count-label',
+      });
+    });
+  </script>
+</body>
+</html>

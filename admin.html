@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault Manager (Add Media & Mark Sold) | AURIC GEMS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/emblem.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-obsidian text-ivory selection:bg-gold-400 selection:text-obsidian">
+  <div id="auric-header"></div>
+
+  <main class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-5 border-b border-gold-400/15 pb-8 lg:flex-row lg:items-end">
+      <div>
+        <span class="font-display text-xs uppercase tracking-[0.26em] text-gold-300">Owner Studio</span>
+        <h1 class="mt-2 font-display text-3xl font-medium tracking-wide text-ivory sm:text-4xl">Auric Vault Manager</h1>
+        <p class="mt-2 max-w-2xl text-sm text-ash">
+          Add new gemstones or jewelry with <strong class="text-ivory">photos &amp; videos</strong>, or mark sold items as <strong class="text-gold-200">SOLD</strong> to move them automatically into the separate <a href="sold.html" class="text-gold-200 underline">Sold Archive</a>. Export <code class="text-gold-200">js/data.js</code> anytime to publish permanently.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button id="export-data-btn" type="button" class="btn-gold rounded-full px-6 py-3 text-xs">Download js/data.js</button>
+        <button id="reset-data-btn" type="button" class="btn-gold-outline rounded-full px-5 py-3 text-xs">Reset Defaults</button>
+      </div>
+    </div>
+
+    <div id="admin-toast" class="mt-6 hidden rounded-2xl border border-gold-400/45 bg-gold-400/10 px-5 py-3.5 text-sm text-gold-100"></div>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-12">
+      <!-- ADD NEW ITEM FORM -->
+      <section class="lg:col-span-5 space-y-6">
+        <div class="rounded-3xl border border-gold-400/25 bg-onyx p-6 shadow-gold">
+          <h2 class="font-display text-xl text-gold-200">Add Gemstone or Jewelry</h2>
+          <form id="add-item-form" class="mt-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Category</label>
+                <select id="f-category" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="gemstone">Gemstone</option>
+                  <option value="jewelry">Fine Jewelry</option>
+                </select>
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Status</label>
+                <select id="f-status" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="available">Available</option>
+                  <option value="sold">SOLD (Archive)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Title *</label>
+              <input id="f-title" type="text" required placeholder="e.g. Vivid Teal Ceylon Sapphire" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Subtitle</label>
+              <input id="f-subtitle" type="text" placeholder="e.g. Unheated · Radiant Step Cut" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Species / Type *</label>
+                <input id="f-species" type="text" required placeholder="Sapphire, Ruby, Ring..." class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Carat Weight</label>
+                <input id="f-carat" type="number" step="0.01" placeholder="3.25" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Dimensions</label>
+                <input id="f-dimensions" type="text" placeholder="8.5 x 6.8 x 4.9 mm" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Price (USD)</label>
+                <input id="f-price" type="number" placeholder="4500 (blank = Inquire)" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Cut / Style</label>
+                <input id="f-cut" type="text" placeholder="Cushion Mixed" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Origin</label>
+                <input id="f-origin" type="text" placeholder="Ratnapura, Sri Lanka" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Treatment / Metal</label>
+                <input id="f-treatment" type="text" placeholder="Unheated / 18K Gold" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Certification</label>
+                <input id="f-cert" type="text" placeholder="GIA / GIC / GRS" class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Description</label>
+              <textarea id="f-desc" rows="3" placeholder="Color saturation, luster, cutting notes..." class="input-luxury w-full rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+
+            <!-- PHOTOS UPLOAD OR PATH -->
+            <div class="rounded-2xl border border-gold-400/20 bg-obsidian/70 p-4 space-y-3">
+              <div class="text-xs font-medium uppercase tracking-wider text-gold-200">Gemstone Photos</div>
+              <input id="f-photo-files" type="file" accept="image/*" multiple class="block w-full text-xs text-ash file:mr-3 file:rounded-full file:border file:border-gold-400/40 file:bg-gold-400/10 file:px-4 file:py-1.5 file:text-xs file:text-gold-200" />
+              <input id="f-photo-paths" type="text" placeholder="Or enter paths/URLs (comma separated): assets/images/gem-sapphire.jpg" class="input-luxury w-full rounded-xl px-3.5 py-2 text-xs" />
+            </div>
+
+            <!-- VIDEO UPLOAD OR PATH -->
+            <div class="rounded-2xl border border-gold-400/20 bg-obsidian/70 p-4 space-y-3">
+              <div class="text-xs font-medium uppercase tracking-wider text-gold-200">Gemstone Video (MP4 / WebM / YouTube)</div>
+              <input id="f-video-file" type="file" accept="video/*" class="block w-full text-xs text-ash file:mr-3 file:rounded-full file:border file:border-gold-400/40 file:bg-gold-400/10 file:px-4 file:py-1.5 file:text-xs file:text-gold-200" />
+              <input id="f-video-path" type="text" placeholder="Or enter video path / YouTube URL (e.g. assets/videos/stone.mp4)" class="input-luxury w-full rounded-xl px-3.5 py-2 text-xs" />
+            </div>
+
+            <button type="submit" class="btn-gold w-full rounded-full py-3.5 text-xs">
+              Add Piece to Vault
+            </button>
+          </form>
+        </div>
+
+        <!-- CONTACT SETTINGS -->
+        <div class="rounded-3xl border border-gold-400/20 bg-onyx p-6">
+          <h3 class="font-display text-lg text-gold-200">Storefront Contact Details</h3>
+          <form id="config-form" class="mt-4 space-y-3">
+            <div>
+              <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">WhatsApp Number (Country code + number)</label>
+              <input id="cfg-wa" type="text" class="input-luxury w-full rounded-xl px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Display Phone</label>
+              <input id="cfg-phone" type="text" class="input-luxury w-full rounded-xl px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] uppercase tracking-wider text-ash">Email</label>
+              <input id="cfg-email" type="email" class="input-luxury w-full rounded-xl px-3.5 py-2 text-sm" />
+            </div>
+            <button type="submit" class="btn-gold-outline w-full rounded-full py-2.5 text-xs">Save Contact Settings</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- INVENTORY LIST + ONE-CLICK SOLD TOGGLE -->
+      <section class="lg:col-span-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-display text-2xl text-ivory">Vault Inventory (<span id="admin-count">0</span>)</h2>
+          <div class="flex gap-2">
+            <button type="button" data-admin-filter="all" class="admin-tab rounded-full border border-gold-300 bg-gold-400/20 px-4 py-1.5 text-xs text-gold-200">All</button>
+            <button type="button" data-admin-filter="available" class="admin-tab rounded-full border border-gold-400/25 px-4 py-1.5 text-xs text-ash">Available</button>
+            <button type="button" data-admin-filter="sold" class="admin-tab rounded-full border border-gold-400/25 px-4 py-1.5 text-xs text-ash">SOLD Archive</button>
+          </div>
+        </div>
+
+        <div id="admin-items-list" class="mt-6 space-y-4"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="auric-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

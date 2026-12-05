@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-obsidian: #050507;
+  --bg-onyx: #0b0b0f;
+  --bg-velvet: #121218;
+  --gold-primary: #d4af37;
+  --gold-light: #f2d77e;
+  --gold-dark: #9e7120;
+  --text-ivory: #f7f4ec;
+  --text-ash: #a8a298;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9e7120, #d4af37);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f2d77e;
+}
+
+/* Metallic gold text treatment */
+.text-gold-metallic {
+  background: linear-gradient(135deg, #b8862d 0%, #f2d77e 45%, #d4af37 70%, #b8862d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #b8862d 0%, #d4af37 50%, #f2d77e 100%);
+  color: #050507;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -8px rgba(212, 175, 55, 0.5);
+  filter: brightness(1.06);
+}
+
+.btn-gold-outline {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #f2d77e;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(212, 175, 55, 0.04);
+  transition: all 0.25s ease;
+}
+.btn-gold-outline:hover {
+  border-color: #f2d77e;
+  background: rgba(212, 175, 55, 0.14);
+  color: #fcf8ec;
+  transform: translateY(-2px);
+}
+
+/* Glass & Onyx cards */
+.card-luxury {
+  background: linear-gradient(180deg, rgba(20, 20, 26, 0.94) 0%, rgba(10, 10, 14, 0.98) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.card-luxury:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 22px 50px -20px rgba(212, 175, 55, 0.25);
+}
+
+/* Subtle gold hairline divider */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.45) 50%, transparent 100%);
+}
+
+/* Sold ribbon / stamp */
+.sold-ribbon {
+  background: linear-gradient(135deg, #1b1710 0%, #09090b 100%);
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  color: #f2d77e;
+  letter-spacing: 0.22em;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+}
+
+.sold-overlay-veil {
+  background: linear-gradient(180deg, rgba(5, 5, 7, 0.18) 0%, rgba(5, 5, 7, 0.55) 100%);
+}
+
+/* Faceted background shimmer */
+.hero-grid-glow {
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.13), transparent 55%),
+    linear-gradient(rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Nav active underline */
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #d4af37, #f2d77e);
+  transition: width 0.28s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+.nav-link.active {
+  color: #f2d77e;
+}
+
+/* Modal transitions */
+.modal-backdrop {
+  backdrop-filter: blur(10px);
+  background: rgba(3, 3, 5, 0.86);
+}
+
+/* Custom form inputs */
+.input-luxury {
+  background: #0d0d12;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  color: #f7f4ec;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-luxury:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+.input-luxury::placeholder {
+  color: #6b665d;
+}
+
+/* Pulse dot */
+@keyframes goldPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+.gold-pulse {
+  animation: goldPulse 2.4s ease-in-out infinite;
+}
+
+/* Tabular figures for weights & pricing */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
